@@ -570,10 +570,10 @@ document.getElementById("btn-sync-sqlite").addEventListener("click", async () =>
   } catch { alert("Đã lưu trên trình duyệt. Bật 'make run-backend' để đồng bộ vào SQLite."); }
 });
 bootApp();
-const editor = document.querySelector(".ide-editor-container textarea");
-const gutter = document.querySelector(".ide-gutter");
-if (editor && gutter) {
-  editor.addEventListener("scroll", () => {
-    gutter.scrollTop = editor.scrollTop;
-  });
-}
+
+document.addEventListener("scroll", (e) => {
+  if (e.target && e.target.matches && e.target.matches(".ide-editor-container textarea, #code-editor, #ide-code")) {
+    const gutter = document.querySelector(".ide-gutter, .line-numbers");
+    if (gutter) gutter.scrollTop = e.target.scrollTop;
+  }
+}, true);
