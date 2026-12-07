@@ -578,7 +578,7 @@ body { display: flex; }
 .ide-terminal-row {
   flex-shrink: 0 !important;
   height: 130px !important;
-  min-height: 130px !important;
+  min-height: 150px !important;
   max-height: 130px !important;
   display: grid;
   grid-template-columns: 1fr 1.6fr;
