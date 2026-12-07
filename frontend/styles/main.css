@@ -448,3 +448,14 @@ body { display: flex; }
   .vscode-workbench { grid-template-columns: 1fr; }
   .vscode-activity { display: none; }
 }
+
+.code-editor-box,
+.ide-code-area,
+.code-panel textarea,
+.code-panel pre {
+  height: 460px;
+  max-height: 60vh;
+  overflow-y: auto;
+  overflow-x: auto;
+  box-sizing: border-box;
+}
