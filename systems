@@ -1,0 +1,204 @@
+{
+  "pillars": [
+    { "id": "embedded", "name": "Hệ thống Nhúng", "short": "Embedded", "color": "#06b6d4", "desc": "C/C++ Bare-metal, STM32 ARM Cortex-M, FreeRTOS, SPI/I2C/CAN, DMA" },
+    { "id": "robotics", "name": "Robotics & Điều khiển", "short": "Robotics", "color": "#10b981", "desc": "ROS 2, Kinematics, PID, LiDAR/Visual SLAM, Nav2, Isaac Gym" },
+    { "id": "ai", "name": "Kỹ sư AI & Edge AI", "short": "AI Eng", "color": "#8b5cf6", "desc": "Toán ứng dụng, PyTorch, Computer Vision, VLM, TensorRT INT8" },
+    { "id": "semiconductor", "name": "Bán dẫn & FPGA (Năm 3)", "short": "Silicon", "color": "#f59e0b", "desc": "SystemVerilog, RTL, Timing Analysis, AXI4, Systolic Array, Vivado" }
+  ],
+  "roadmap": [
+    { "m": "T12/2026", "y": 1, "track": "embedded", "title": "Hoàn tất HK1 TDTU & Big-O / C Thuần", "out": "Code toàn bộ CTDL bằng C thuần; GPA HK1 >= 3.6; thi cuối kỳ Mạng 45 câu." },
+    { "m": "T01/2027", "y": 1, "track": "embedded", "title": "Linux, Bash Scripting, CMake & Git", "out": "Thiết lập workflow chuẩn công nghiệp trên macOS; khởi động tiếng Trung HSK 1." },
+    { "m": "T02/2027", "y": 1, "track": "embedded", "title": "Kiến trúc Máy tính & Điện tử Số", "out": "Mô phỏng cổng logic, thanh ghi, ngắt (Interrupt), ADC/DAC và đọc datasheet." },
+    { "m": "T03/2027", "y": 1, "track": "embedded", "title": "Vi điều khiển STM32 (ARM Cortex-M)", "out": "Lập trình thanh ghi GPIO, Timer, PWM điều khiển Servo/Motor thực tế." },
+    { "m": "T04/2027", "y": 1, "track": "embedded", "title": "Giao thức Truyền thông & Cảm biến IMU", "out": "Giao tiếp SPI, I2C, CAN bus; đọc MPU6050 và lọc nhiễu Kalman 1D thời gian thực." },
+    { "m": "T05/2027", "y": 1, "track": "embedded", "title": "Hệ điều hành Thời gian thực FreeRTOS", "out": "Hệ thống đa nhiệm Task, Queue, Mutex, Semaphore không nghẽn; thi HK2 TDTU." },
+    { "m": "T06/2027", "y": 1, "track": "robotics", "title": "C++17/20 Hiện đại & Học kỳ Hè Năm 1", "out": "Viết lại driver cảm biến sang C++ OOP/Smart Pointers; hoàn tất môn Hè TDTU." },
+    { "m": "T07/2027", "y": 1, "track": "ai", "title": "Toán cho AI (Đại số Tuyến tính & Tối ưu)", "out": "Code từ đầu hồi quy, SVD, Gradient Descent bằng Python + NumPy." },
+    { "m": "T08/2027", "y": 1, "track": "ai", "title": "Deep Learning Cốt lõi với PyTorch", "out": "Huấn luyện mạng CNN nhận diện ảnh đạt độ chính xác >95%; xin vào lab TDTU." },
+    { "m": "T09/2027", "y": 1, "track": "ai", "title": "Thị giác Máy tính (OpenCV C++/Python)", "out": "Pipeline theo dõi vật thể thời gian thực đạt >30 FPS trên CPU." },
+    { "m": "T10/2027", "y": 1, "track": "robotics", "title": "Tích hợp Nhúng – AI Sơ cấp", "out": "Cánh tay robot hoặc xe mini nhận lệnh điều khiển từ camera qua UART nhị phân." },
+    { "m": "T11/2027", "y": 1, "track": "embedded", "title": "Đóng gói Dự án Năm 1 & Benchmark", "out": "Repo GitHub hoàn chỉnh kèm video demo, sơ đồ kiến trúc và thi HK1 Năm 2." },
+    { "m": "T12/2027", "y": 2, "track": "robotics", "title": "Hệ điều hành Robot ROS 2 (Humble/Jazzy)", "out": "Mô phỏng robot di động URDF trong Gazebo và trực quan hóa trên RViz." },
+    { "m": "T01/2028", "y": 2, "track": "robotics", "title": "Động học Robot & Bộ điều khiển PID", "out": "Robot bám quỹ đạo chính xác trong môi trường giả lập có vật cản." },
+    { "m": "T02/2028", "y": 2, "track": "robotics", "title": "SLAM & Điều hướng Tự động (Nav2)", "out": "Robot tự lập bản đồ 2D bằng LiDAR và tự tìm đường tránh vật cản động." },
+    { "m": "T03/2028", "y": 2, "track": "ai", "title": "Kiến trúc AI Hiện đại (Transformers & YOLO)", "out": "Fine-tune mô hình phát hiện vật thể trên tập dữ liệu tự thu thập." },
+    { "m": "T04/2028", "y": 2, "track": "ai", "title": "AI Tác nhân & Vision-Language Models (VLM)", "out": "Mô hình VLM cục bộ hiểu lệnh ngôn ngữ tự nhiên và xuất chuỗi hành động JSON." },
+    { "m": "T05/2028", "y": 2, "track": "ai", "title": "Điện toán Biên NVIDIA Jetson Orin", "out": "Triển khai ROS 2 + PyTorch lên bo mạch Jetson; thi HK2 Năm 2." },
+    { "m": "T06/2028", "y": 2, "track": "ai", "title": "Nén & Lượng tử hóa Mô hình (TensorRT)", "out": "Giảm kích thước mô hình 4x (INT8) và tăng tốc độ suy luận 4x; học kỳ Hè Năm 2." },
+    { "m": "T07/2028", "y": 2, "track": "robotics", "title": "Học Tăng cường cho Robotics (Isaac Gym)", "out": "Huấn luyện chính sách điều khiển (RL Policy) trong mô phỏng vật lý." },
+    { "m": "T08/2028", "y": 2, "track": "robotics", "title": "Sim-to-Real Transfer trên Phần cứng Thật", "out": "Robot vật lý gắp/di chuyển tự động hoàn toàn offline bằng Jetson + STM32." },
+    { "m": "T09/2028", "y": 2, "track": "ai", "title": "MLOps, Docker & CI/CD cho Hệ thống Robot", "out": "Đóng gói toàn bộ stack ROS 2 + TensorRT vào container tự khởi động." },
+    { "m": "T10/2028", "y": 2, "track": "robotics", "title": "Hệ thống Multi-Robot & WebRTC Độ trễ Thấp", "out": "Giám sát và điều phối đội robot từ xa qua trình duyệt; thi HSK 4–5." },
+    { "m": "T11/2028", "y": 2, "track": "semiconductor", "title": "Công bố Bài báo Khoa học & Khởi động Vi mạch", "out": "Nộp bài báo hội nghị quốc tế; liên hệ giáo sư hướng dẫn tại Đại học Thanh Hoa." },
+    { "m": "T12/2028", "y": 3, "track": "semiconductor", "title": "Kiến trúc Máy tính Nâng cao & SoC AI", "out": "Phân tích kiến trúc Pipeline, Cache, Bus AMBA AXI4, NPU và Tensor Core." },
+    { "m": "T01/2029", "y": 3, "track": "semiconductor", "title": "Thiết kế RTL với SystemVerilog", "out": "Viết và kiểm thử (Testbench) bộ nhân ma trận MAC / Systolic Array." },
+    { "m": "T02/2029", "y": 3, "track": "semiconductor", "title": "Tổng hợp Mạch & Timing trên FPGA Vivado", "out": "Nạp bitstream và chạy bộ nhân ma trận tự thiết kế trên bo mạch Zynq/PYNQ-Z2." },
+    { "m": "T03/2029", "y": 3, "track": "semiconductor", "title": "Đồng thiết kế Phần cứng – Phần mềm (HW/SW)", "out": "Kết nối ARM CPU với lõi tăng tốc FPGA qua DMA/AXI4-Stream." },
+    { "m": "T04/2029", "y": 3, "track": "semiconductor", "title": "High-Level Synthesis (HLS) cho Mạng Nơ-ron", "out": "Biên dịch thuật toán C++ thành mạch phần cứng chạy lớp tích chập INT4." },
+    { "m": "T05/2029", "y": 3, "track": "semiconductor", "title": "Tối ưu Công suất & Diện tích (PPA)", "out": "Báo cáo benchmark hiệu năng/Watt giữa CPU, Jetson GPU và FPGA tự thiết kế." },
+    { "m": "T06/2029", "y": 3, "track": "semiconductor", "title": "Khóa luận Tốt nghiệp Hợp nhất 4 Trụ cột", "out": "Bảo vệ xuất sắc đồ án STM32 + ROS 2 + AI + FPGA; tốt nghiệp TDTU đúng 3 năm." },
+    { "m": "T07/2029", "y": 3, "track": "ai", "title": "Chuẩn hóa Technical Portfolio Toàn cầu", "out": "Xuất bản website nghiên cứu, mã nguồn mở, bài báo và video benchmark." },
+    { "m": "T08/2029", "y": 3, "track": "ai", "title": "Tích lũy Vốn Hạt giống & R&D Thương mại", "out": "Đạt mốc tích lũy 300–500 triệu VNĐ từ học bổng, giải thưởng và hợp đồng R&D." },
+    { "m": "T09/2029", "y": 3, "track": "robotics", "title": "Nhập học Thạc sĩ Thanh Hoa / Lab Quốc tế", "out": "Gia nhập nhóm nghiên cứu Embodied AI / AI Chip tại môi trường đỉnh cao." },
+    { "m": "T10/2029", "y": 3, "track": "semiconductor", "title": "Mở rộng Mạng lưới Đồng sáng lập Deep Tech", "out": "Kết nối 15+ nghiên cứu sinh, kỹ sư phần cứng và quỹ đầu tư công nghệ." },
+    { "m": "T11/2029", "y": 3, "track": "ai", "title": "Tổng kết 3 Năm & Khởi động Chu kỳ 50 Tỷ", "out": "Hoàn tất nền móng 21 tuổi; kích hoạt lộ trình sáng chế và cổ phần (Equity)." }
+  ],
+  "deepModules": [
+    {
+      "id": "emb-1", "domain": "embedded", "level": "Cơ bản",
+      "title": "Quản lý Bộ nhớ C, Thanh ghi & Ngắt Ngoài (EXTI)",
+      "summary": "Hiểu cách CPU ARM Cortex-M ánh xạ ngoại vi vào không gian địa chỉ bộ nhớ (Memory-Mapped I/O) và xử lý ngắt phần cứng trong vài nano-giây.",
+      "diagram": "[Cảm biến/Nút nhấn] ---> [Chân GPIO] ---> [Bộ điều khiển NVIC] ---> [Ngắt CPU -> Thực thi ISR]",
+      "code": "#define GPIOA_ODR (*(volatile uint32_t*)0x40020014)\nvoid EXTI0_IRQHandler(void) {\n    GPIOA_ODR ^= (1U << 5);\n}"
+    },
+    {
+      "id": "emb-2", "domain": "embedded", "level": "Trung cấp",
+      "title": "DMA (Direct Memory Access) & Lọc Nhiễu Kalman 1D",
+      "summary": "Giải phóng CPU khỏi việc copy dữ liệu từ ADC/UART bằng bộ điều khiển DMA và làm mượt tín hiệu rung động từ cảm biến gia tốc.",
+      "diagram": "[ADC / SPI Sensor] ===(DMA Bus trực tiếp)===> [RAM Buffer] ---> [Bộ lọc Kalman] ---> [Góc nghiêng sạch]",
+      "code": "double kalman_update(double z, double x_est, double p, double r, double q) {\n    p += q;\n    double k = p / (p + r);\n    return x_est + k * (z - x_est);\n}"
+    },
+    {
+      "id": "emb-3", "domain": "embedded", "level": "Ứng dụng Nâng cao",
+      "title": "Kiến trúc Đa nhiệm FreeRTOS & Phòng chống Đảo ngược Ưu tiên",
+      "summary": "Thiết kế hệ thống điều khiển thời gian thực cứng (Hard Real-Time) chia tách tác vụ đọc cảm biến 1kHz, điều khiển PID 500Hz và truyền thông UART.",
+      "diagram": "[Task Cảm biến (Prio 3)] --Queue--> [Task PID Động cơ (Prio 4)] --Mutex--> [UART Telemetry (Prio 1)]",
+      "code": "void vControlTask(void *pv) {\n    TickType_t xLastWake = xTaskGetTickCount();\n    for(;;) {\n        compute_pid();\n        vTaskDelayUntil(&xLastWake, pdMS_TO_TICKS(2));\n    }\n}"
+    },
+    {
+      "id": "rob-1", "domain": "robotics", "level": "Cơ bản",
+      "title": "Hệ tọa độ Thuần nhất SE(3) & Giao tiếp ROS 2 DDS",
+      "summary": "Biểu diễn vị trí và hướng của robot trong không gian 3D bằng ma trận 4x4 và trao đổi dữ liệu bất đồng bộ qua ROS 2 Topics.",
+      "diagram": "[base_link] ---(TF2 Static)---> [laser_frame] & [camera_optical_frame]",
+      "code": "auto msg = geometry_msgs::msg::Twist();\nmsg.linear.x = 0.5; msg.angular.z = 0.2;\ncmd_pub->publish(msg);"
+    },
+    {
+      "id": "rob-2", "domain": "robotics", "level": "Trung cấp",
+      "title": "Động học Ngược (IK) & Bộ điều khiển PID Rời rạc",
+      "summary": "Tính toán góc quay từng khớp cánh tay robot để đầu gắp chạm tới tọa độ (x, y, z) mong muốn với sai số dưới 1mm.",
+      "diagram": "[Tọa độ mục tiêu (x,y)] ---> [Giải phương trình lượng giác IK] ---> [Góc theta1, theta2] ---> [PID Motor]",
+      "code": "double pid_step(double err, double *integral, double prev_err, double kp, double ki, double kd, double dt) {\n    *integral += err * dt;\n    return kp * err + ki * (*integral) + kd * ((err - prev_err) / dt);\n}"
+    },
+    {
+      "id": "rob-3", "domain": "robotics", "level": "Ứng dụng Nâng cao",
+      "title": "LiDAR SLAM, Nav2 Costmap & Sim-to-Real RL",
+      "summary": "Kết hợp dữ liệu quét laser 2D/3D với Odometry để robot tự dựng bản đồ môi trường lạ và lập kế hoạch quỹ đạo tránh vật cản động.",
+      "diagram": "[LiDAR Scan + IMU] ---> [SLAM Toolbox] ---> [Occupancy Grid Map] ---> [Nav2 DWB Controller] ---> [cmd_vel]",
+      "code": "friction = torch.uniform(0.4, 1.2, (num_envs, 1))\nmass_noise = torch.normal(1.0, 0.1, (num_envs, 1))"
+    },
+    {
+      "id": "ai-1", "domain": "ai", "level": "Cơ bản",
+      "title": "Giải tích Gradient, SVD & Đồ thị Tính toán PyTorch",
+      "summary": "Nắm vững cơ chế lan truyền ngược (Autograd) và phân rã ma trận để tối ưu hóa hàm mất mát trên không gian nhiều chiều.",
+      "diagram": "[Input X] ---> [Linear Wx + b] ---> [ReLU] ---> [Loss L] ===(Backward dL/dW)===> [Cập nhật trọng số]",
+      "code": "loss = criterion(model(x), y)\noptimizer.zero_grad()\nloss.backward()\noptimizer.step()"
+    },
+    {
+      "id": "ai-2", "domain": "ai", "level": "Trung cấp",
+      "title": "Kiến trúc Vision Transformers & Phát hiện Vật thể Thời gian thực",
+      "summary": "Kết hợp mạng tích chập đa tỷ lệ (FPN) và cơ chế Self-Attention để nhận diện vật thể nhỏ trong điều kiện ánh sáng phức tạp.",
+      "diagram": "[Camera Frame 640x640] ---> [Backbone CSPDarknet] ---> [Neck PANet] ---> [Bounding Boxes + Class]",
+      "code": "results = model.predict(source=frame, imgsz=640, conf=0.45, half=True)\nboxes = results[0].boxes.xyxy.cpu().numpy()"
+    },
+    {
+      "id": "ai-3", "domain": "ai", "level": "Ứng dụng Nâng cao",
+      "title": "Lượng tử hóa INT8/INT4 & Biên dịch TensorRT Engine",
+      "summary": "Chuyển đổi trọng số dấu phẩy động FP32 sang số nguyên INT8 có hiệu chuẩn (PTQ Calibration) để chạy mô hình lớn trên thiết bị nhúng.",
+      "diagram": "[ONNX Model FP32] ---> [TensorRT Builder + INT8 Calibrator] ---> [Serialized .engine] ---> [Độ trễ < 8ms]",
+      "code": "trtexec --onnx=yolo_v11.onnx --saveEngine=yolo_int8.engine --int8 --calib=calib_cache.bin"
+    },
+    {
+      "id": "semi-1", "domain": "semiconductor", "level": "Cơ bản",
+      "title": "Thiết kế Mạch Tuần tự & Máy Trạng Thái (FSM) bằng SystemVerilog",
+      "summary": "Tư duy phần cứng song song: phân biệt rõ phép gán chặn (=) cho mạch tổ hợp và không chặn (<=) cho thanh ghi đồng bộ xung nhịp.",
+      "diagram": "[Clock PosEdge] ---> [Thanh ghi Trạng thái] ---> [Logic Tổ hợp Next-State] ---> [Tín hiệu Điều khiển]",
+      "code": "always_ff @(posedge clk or negedge rst_n) begin\n    if (!rst_n) state <= IDLE;\n    else state <= next_state;\nend"
+    },
+    {
+      "id": "semi-2", "domain": "semiconductor", "level": "Trung cấp",
+      "title": "Phân tích Định thời Tĩnh (STA) & Pipeline Hóa Đường Dữ liệu",
+      "summary": "Chia nhỏ đường dẫn logic dài (Critical Path) bằng các tầng thanh ghi trung gian để nâng tần số xung nhịp FPGA từ 50MHz lên 250MHz.",
+      "diagram": "[Reg A] ---> [Logic Tầng 1] ---> [Pipeline Reg] ---> [Logic Tầng 2] ---> [Reg B] (Tăng Fmax 2x)",
+      "code": "create_clock -period 4.000 -name sys_clk [get_ports clk]"
+    },
+    {
+      "id": "semi-3", "domain": "semiconductor", "level": "Ứng dụng Nâng cao",
+      "title": "Kiến trúc Systolic Array & Giao tiếp Bus AMBA AXI4-Stream",
+      "summary": "Xây dựng mảng phần tử xử lý (PE) nhân-cộng song song cho mạng nơ-ron tích chập và kết nối trực tiếp với DDR RAM qua DMA tốc độ cao.",
+      "diagram": "[ARM Cortex-A9] <==AXI4-Lite==> [DMA Controller] <==AXI4-Stream==> [FPGA 16x16 Systolic Array]",
+      "code": "always_ff @(posedge clk) begin\n    if (valid_in) begin\n        acc_out <= acc_in + (weight * activation);\n        act_right <= activation;\n    end\nend"
+    }
+  ],
+    "mustKnowTopics": [
+    { "domain": "embedded", "topic": "Từ khóa volatile & Memory Barrier", "why": "Ngăn trình biên dịch GCC tối ưu hóa nhầm biến bị thay đổi bởi ngắt phần cứng hoặc DMA." },
+    { "domain": "embedded", "topic": "Stack Overflow trong FreeRTOS", "why": "Mỗi Task có vùng nhớ Stack riêng; gọi printf() nặng bên trong Task nhỏ sẽ gây treo toàn hệ thống." },
+    { "domain": "embedded", "topic": "Điện trở kéo lên (Pull-up) trên Bus I2C", "why": "I2C dùng cực máng hở (Open-Drain); thiếu điện trở pull-up 4.7kΩ thì đường SDA/SCL không bao giờ lên mức cao." },
+    { "domain": "embedded", "topic": "Watchdog Timer (IWDG)", "why": "Tự động reset vi điều khiển nếu phần mềm bị treo ngoài thực địa." },
+    { "domain": "robotics", "topic": "Cây tọa độ TF2 & Quy tắc bàn tay phải", "why": "Sai lệch 1 góc quay giữa camera và LiDAR khiến robot đâm thẳng vào tường dù thuật toán đúng." },
+    { "domain": "robotics", "topic": "Cấu hình QoS (Best Effort vs Reliable)", "why": "Dữ liệu cảm biến tần số cao cần Best Effort để không nghẽn mạng, trong khi lệnh dừng khẩn cấp cần Reliable." },
+    { "domain": "robotics", "topic": "Bão hòa tích phân (Integral Windup) trong PID", "why": "Khi động cơ bị kẹt, thành phần I tăng vọt gây vọt lố nguy hiểm khi vật cản được gỡ bỏ." },
+    { "domain": "robotics", "topic": "Khoảng cách Sim-to-Real", "why": "Mô phỏng lý tưởng bỏ qua độ trễ truyền thông, ma sát phi tuyến và nhiễu ánh sáng thực tế." },
+    { "domain": "ai", "topic": "Roofline Model (Compute-bound vs Memory-bound)", "why": "Nhiều mô hình AI chạy chậm không phải vì GPU yếu mà vì nghẽn băng thông đọc trọng số từ VRAM." },
+    { "domain": "ai", "topic": "Dữ liệu hiệu chuẩn (Calibration Dataset) khi INT8", "why": "Nếu dữ liệu hiệu chuẩn không đại diện cho môi trường thật, độ chính xác mô hình INT8 sẽ sụt giảm mạnh." },
+    { "domain": "ai", "topic": "Data Leakage trong huấn luyện", "why": "Chuẩn hóa dữ liệu trước khi chia tập Train/Test làm rò rỉ phân phối tập kiểm thử vào mô hình." },
+    { "domain": "ai", "topic": "Xử lý bất đồng bộ (Async Inference Pipeline)", "why": "Tách luồng đọc camera, luồng suy luận GPU và luồng hậu xử lý để giữ FPS ổn định." },
+    { "domain": "semiconductor", "topic": "Vi phạm thời gian Setup và Hold", "why": "Dữ liệu thay đổi quá sát sườn lên xung nhịp khiến Flip-Flop rơi vào trạng thái bất định (Metastability)." },
+    { "domain": "semiconductor", "topic": "Đồng bộ hóa miền xung nhịp (CDC)", "why": "Truyền tín hiệu giữa hai vùng clock khác tần số mà không dùng 2-FF Synchronizer hoặc Async FIFO sẽ gây lỗi ngẫu nhiên." },
+    { "domain": "semiconductor", "topic": "Sinh Latch ngoài ý muốn trong Verilog", "why": "Thiếu nhánh else trong khối always_comb tạo ra phần tử nhớ không đồng bộ gây sai lệch timing." },
+    { "domain": "semiconductor", "topic": "Cân bằng PPA (Power - Performance - Area)", "why": "Nhân bản nhiều bộ nhân tăng tốc độ xử lý nhưng làm tăng diện tích LUT/DSP và công suất tỏa nhiệt." }
+  ],
+  "glossary": [
+    { "term": "DMA", "domain": "embedded", "def": "Direct Memory Access — Cơ chế truyền dữ liệu trực tiếp giữa ngoại vi và RAM mà không cần CPU can thiệp từng byte." },
+    { "term": "NVIC", "domain": "embedded", "def": "Nested Vectored Interrupt Controller — Bộ điều khiển ngắt lồng nhau ưu tiên của kiến trúc ARM Cortex-M." },
+    { "term": "RTOS", "domain": "embedded", "def": "Real-Time Operating System — Hệ điều hành đảm bảo tác vụ hoàn thành trong ràng buộc thời gian xác định." },
+    { "term": "PWM", "domain": "embedded", "def": "Pulse Width Modulation — Điều chế độ rộng xung để điều khiển tốc độ động cơ hoặc góc servo." },
+    { "term": "CAN Bus", "domain": "embedded", "def": "Controller Area Network — Chuẩn truyền thông vi sai chống nhiễu cao dùng trong ô tô và robot." },
+    { "term": "Bare-metal", "domain": "embedded", "def": "Lập trình trực tiếp trên thanh ghi phần cứng mà không thông qua hệ điều hành." },
+    { "term": "SLAM", "domain": "robotics", "def": "Simultaneous Localization and Mapping — Kỹ thuật vừa định vị robot vừa dựng bản đồ môi trường đồng thời." },
+    { "term": "URDF", "domain": "robotics", "def": "Unified Robot Description Format — Định dạng XML mô tả cấu trúc khớp, khối lượng và hình học của robot." },
+    { "term": "DDS", "domain": "robotics", "def": "Data Distribution Service — Giao thức middleware thời gian thực làm nền tảng giao tiếp cho ROS 2." },
+    { "term": "Kinematics", "domain": "robotics", "def": "Động học — Nghiên cứu chuyển động của các khớp robot mà không xét đến lực gây ra chuyển động." },
+    { "term": "Odometry", "domain": "robotics", "def": "Ước lượng độ dịch chuyển tương đối của robot dựa trên encoder bánh xe và cảm biến IMU." },
+    { "term": "Costmap", "domain": "robotics", "def": "Bản đồ lưới biểu diễn mức độ nguy hiểm/vật cản để thuật toán lập đường đi tránh né." },
+    { "term": "Quantization", "domain": "ai", "def": "Lượng tử hóa — Chuyển đổi trọng số mạng nơ-ron từ số thực 32-bit sang số nguyên 8-bit/4-bit để tăng tốc." },
+    { "term": "TensorRT", "domain": "ai", "def": "SDK tối ưu hóa suy luận học sâu hiệu năng cao của NVIDIA cho GPU và Jetson." },
+    { "term": "ONNX", "domain": "ai", "def": "Open Neural Network Exchange — Định dạng trung gian chuẩn hóa để chuyển đổi mô hình giữa các framework AI." },
+    { "term": "VLM", "domain": "ai", "def": "Vision-Language Model — Mô hình đa phương thức hiểu đồng thời hình ảnh và ngôn ngữ tự nhiên." },
+    { "term": "Pruning", "domain": "ai", "def": "Cắt tỉa các kết nối hoặc kênh nơ-ron có trọng số gần bằng 0 để giảm kích thước mô hình." },
+    { "term": "Backpropagation", "domain": "ai", "def": "Lan truyền ngược — Thuật toán tính đạo hàm hàm mất mát theo từng trọng số dựa trên quy tắc chuỗi." },
+    { "term": "RTL", "domain": "semiconductor", "def": "Register-Transfer Level — Mức trừu tượng mô tả luồng dữ liệu giữa các thanh ghi phần cứng." },
+    { "term": "FPGA", "domain": "semiconductor", "def": "Field-Programmable Gate Array — Mảng cổng logic lập trình được bằng ngôn ngữ mô tả phần cứng." },
+    { "term": "AXI4-Stream", "domain": "semiconductor", "def": "Giao thức truyền luồng dữ liệu tốc độ cao không cần địa chỉ trong hệ thống SoC ARM/FPGA." },
+    { "term": "Systolic Array", "domain": "semiconductor", "def": "Kiến trúc mảng phần tử xử lý nhịp nhàng tối ưu cho phép nhân ma trận trong chip AI." },
+    { "term": "STA", "domain": "semiconductor", "def": "Static Timing Analysis — Phân tích định thời tĩnh đảm bảo tín hiệu đến đúng hạn trước sườn xung nhịp." },
+    { "term": "HLS", "domain": "semiconductor", "def": "High-Level Synthesis — Công cụ biên dịch mã C/C++ tự động thành mạch phần cứng Verilog/VHDL." }
+  ],
+  "flashcards": [
+    { "q": "Độ phức tạp thời gian của thuật toán tìm kiếm nhị phân (Binary Search) trên mảng đã sắp xếp n phần tử là gì?", "a": "O(log n) — Mỗi bước loại bỏ một nửa không gian tìm kiếm." },
+    { "q": "Công thức tính tần số PWM trên Timer của STM32 là gì?", "a": "f_PWM = f_CLK / ((PSC + 1) * (ARR + 1))" },
+    { "q": "Sự khác biệt cốt lõi giữa Mutex và Binary Semaphore trong FreeRTOS?", "a": "Mutex có cơ chế kế thừa ưu tiên (Priority Inheritance) và quyền sở hữu để bảo vệ tài nguyên; Semaphore dùng để đồng bộ sự kiện." },
+    { "q": "Tại sao phải khai báo từ khóa 'volatile' cho biến dùng chung giữa hàm main() và hàm ngắt ISR?", "a": "Để buộc CPU luôn đọc giá trị mới nhất từ RAM thay vì dùng giá trị lưu tạm trong thanh ghi tối ưu hóa của trình biên dịch." },
+    { "q": "Trong mô hình TCP/IP 5 tầng, tầng Transport đảm nhiệm chức năng chính nào?", "a": "Truyền dữ liệu đầu cuối (End-to-End) giữa các tiến trình thông qua cổng (Port) với TCP (tin cậy) hoặc UDP (tốc độ cao)." },
+    { "q": "Hạng của ma trận (Matrix Rank) bằng gì sau khi đưa ma trận về dạng bậc thang (REF)?", "a": "Bằng số hàng khác không (số phần tử chốt - pivot) của ma trận bậc thang." },
+    { "q": "Lượng tử hóa từ FP32 xuống INT8 giúp giảm dung lượng lưu trữ trọng số mô hình đi bao nhiêu lần?", "a": "Giảm 4 lần (từ 4 byte xuống 1 byte cho mỗi tham số)." },
+    { "q": "Trong ROS 2, sự khác nhau giữa Topic và Service là gì?", "a": "Topic là luồng dữ liệu liên tục một chiều (Publish/Subscribe); Service là giao tiếp yêu cầu – phản hồi đồng bộ (Request/Response)." },
+    { "q": "Hiện tượng Metastability trong thiết kế vi mạch số xảy ra khi nào?", "a": "Khi tín hiệu đầu vào Flip-Flop vi phạm thời gian Setup hoặc Hold quanh sườn xung nhịp, khiến ngõ ra dao động bất định." },
+    { "q": "Trong SystemVerilog, phép gán không chặn (<=) được dùng cho loại khối nào?", "a": "Khối logic tuần tự đồng bộ xung nhịp (always_ff) để mô phỏng chính xác hành vi thanh ghi." },
+    { "q": "Ưu điểm lớn nhất của kiến trúc Systolic Array trong chip AI (như Google TPU) là gì?", "a": "Tái sử dụng dữ liệu cục bộ giữa các phần tử xử lý liền kề, giảm tối đa số lần truy cập bộ nhớ ngoài tốn năng lượng." },
+    { "q": "Điều kiện để một ma trận vuông A khả nghịch là gì?", "a": "Định thức det(A) != 0 (tương đương hạng của ma trận bằng cấp của ma trận)." }
+  ],
+  "labs": [
+    { "domain": "embedded", "diff": "Dễ", "title": "Lab 01: Bộ đệm vòng (Ring Buffer) UART bằng C thuần", "req": "Viết cấu trúc Ring Buffer không dùng cấp phát động để nhận chuỗi lệnh 115200 baud không mất byte." },
+    { "domain": "embedded", "diff": "Trung bình", "title": "Lab 02: Cân bằng con lắc ngược 1 trục với STM32 & MPU6050", "req": "Đọc góc nghiêng qua I2C DMA, lọc Kalman và xuất xung PWM điều khiển động cơ giữ thăng bằng." },
+    { "domain": "embedded", "diff": "Khó", "title": "Lab 03: Hệ thống đo lường đa nhiệm FreeRTOS + CAN Bus", "req": "Truyền dữ liệu cảm biến giữa 2 node STM32 qua chuẩn CAN 500kbps với cơ chế phát hiện lỗi." },
+    { "domain": "robotics", "diff": "Dễ", "title": "Lab 04: Điều khiển rùa Turtlesim bám quỹ đạo hình số 8 trong ROS 2", "req": "Viết node C++/Python đăng ký topic /turtle1/pose và xuất vận tốc lên /turtle1/cmd_vel." },
+    { "domain": "robotics", "diff": "Trung bình", "title": "Lab 05: Lập bản đồ LiDAR SLAM trong môi trường Gazebo", "req": "Tạo file URDF robot 2 bánh vi sai gắn cảm biến LaserScan và chạy slam_toolbox dựng bản đồ." },
+    { "domain": "robotics", "diff": "Khó", "title": "Lab 06: Điều hướng tự hành Nav2 tránh vật cản động", "req": "Tích hợp Global/Local Costmap và tinh chỉnh tham số bộ điều khiển DWB trên robot thực tế." },
+    { "domain": "ai", "diff": "Dễ", "title": "Lab 07: Cài đặt phép khử Gauss-Jordan & hồi quy tuyến tính bằng NumPy", "req": "Giải hệ phương trình tuyến tính và tính sai số bình phương trung bình (MSE) không dùng thư viện ML." },
+    { "domain": "ai", "diff": "Trung bình", "title": "Lab 08: Huấn luyện bộ phân loại lỗi sản phẩm trên PyTorch", "req": "Áp dụng Data Augmentation, Transfer Learning ResNet18 và xuất mô hình sang định dạng ONNX." },
+    { "domain": "ai", "diff": "Khó", "title": "Lab 09: Tăng tốc mô hình YOLO INT8 trên TensorRT", "req": "So sánh độ trễ (ms) và độ chính xác mAP giữa FP32, FP16 và INT8." },
+    { "domain": "semiconductor", "diff": "Dễ", "title": "Lab 10: Thiết kế bộ điều khiển đèn giao thông FSM bằng SystemVerilog", "req": "Viết module RTL và Testbench kiểm tra đầy đủ các chuyển trạng thái." },
+    { "domain": "semiconductor", "diff": "Trung bình", "title": "Lab 11: Bộ nhân ma trận 4x4 Systolic Array trên Vivado", "req": "Tổng hợp mạch, kiểm tra Timing Report (WNS > 0) và mô phỏng dạng sóng." },
+    { "domain": "semiconductor", "diff": "Khó", "title": "Lab 12: Tăng tốc lớp tích chập 2D qua giao tiếp AXI4-Stream trên Zynq", "req": "Đẩy ảnh đầu vào từ ARM CPU xuống khối IP FPGA qua DMA và đo mức tiết kiệm năng lượng." }
+  ]
+}
