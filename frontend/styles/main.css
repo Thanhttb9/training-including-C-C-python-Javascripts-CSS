@@ -530,8 +530,8 @@ body { display: flex; }
 .ide-container {
   display: flex;
   flex-direction: column;
-  height: 76vh !important;
-  max-height: 76vh !important;
+  height: 62vh !important;
+  max-height: 62vh !important;
   overflow: hidden !important;
 }
 
@@ -577,9 +577,9 @@ body { display: flex; }
 .ide-bottom-bar,
 .ide-terminal-row {
   flex-shrink: 0 !important;
-  height: 150px !important;
-  min-height: 150px !important;
-  max-height: 150px !important;
+  height: 130px !important;
+  min-height: 130px !important;
+  max-height: 130px !important;
   display: grid;
   grid-template-columns: 1fr 1.6fr;
   overflow: hidden !important;
