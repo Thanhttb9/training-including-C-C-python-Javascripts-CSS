@@ -569,6 +569,7 @@ document.getElementById("btn-sync-sqlite").addEventListener("click", async () =>
     if (res.ok) alert("Đã lưu toàn bộ tiến độ vào SQLite (backend_py/apex_state.db)!");
   } catch { alert("Đã lưu trên trình duyệt. Bật 'make run-backend' để đồng bộ vào SQLite."); }
 });
+bootApp();
 const editor = document.querySelector(".ide-editor-container textarea");
 const gutter = document.querySelector(".ide-gutter");
 if (editor && gutter) {
@@ -576,4 +577,3 @@ if (editor && gutter) {
     gutter.scrollTop = editor.scrollTop;
   });
 }
-bootApp();
