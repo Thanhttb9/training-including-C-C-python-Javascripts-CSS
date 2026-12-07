@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APEX 2038 OS — Polyglot Master Roadmap & Engineering Hub</title>
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <!-- SIDEBAR ĐIỀU HƯỚNG 8 PHÂN KHU -->
+  <aside class="sidebar">
+    <div class="brand-box">
+      <div class="brand-title">APEX <span>2038 OS</span></div>
+      <div class="brand-sub">TDTU KHMT 3Y • 149 TC • 50B GOAL</div>
+    </div>
+
+    <div class="nav-scroll">
+      <div class="nav-group-label">Chiến Lược & Lộ Trình</div>
+      <button class="nav-item active" data-tab="sec-overview">
+        <span>01. Tổng Quan & Tài Sản</span>
+        <span class="nav-badge" id="badge-overall-pct">0%</span>
+      </button>
+      <button class="nav-item" data-tab="sec-roadmap">
+        <span>02. Lộ Trình 36 Tháng</span>
+        <span class="nav-badge">36M</span>
+      </button>
+
+      <div class="nav-group-label">Tri Thức & Hợp Nhất</div>
+      <button class="nav-item" data-tab="sec-knowledge">
+        <span>03. Kho Tri Thức 4 Ngành</span>
+        <span class="nav-badge">4D</span>
+      </button>
+      <button class="nav-item" data-tab="sec-fusion">
+        <span>04. Trục Hợp Nhất 4-in-1</span>
+        <span class="nav-badge">SoC</span>
+      </button>
+
+      <div class="nav-group-label">Thực Chiến & Công Cụ</div>
+      <button class="nav-item" data-tab="sec-tools">
+        <span>05. Trung Tâm Công Cụ Học</span>
+        <span class="nav-badge">Lab</span>
+      </button>
+      <button class="nav-item" data-tab="sec-features">
+        <span>06. 100 Tính Năng (F001–100)</span>
+        <span class="nav-badge">100</span>
+      </button>
+      <button class="nav-item" data-tab="sec-ai">
+        <span>07. AI Studio & Tác Nhân</span>
+        <span class="nav-badge">AI</span>
+      </button>
+      <button class="nav-item" data-tab="sec-ide">
+        <span>08. VS Code & GCC IDE</span>
+        <span class="nav-badge">C/Py</span>
+      </button>
+
+      <div class="pinned-box">
+        <div class="nav-group-label" style="padding-left:2px;">Tính Năng Đã Ghim</div>
+        <div class="pinned-list" id="sidebar-pinned"></div>
+      </div>
+    </div>
+
+    <div style="padding-top:10px; border-top:1px solid var(--border-subtle); display:flex; gap:6px; margin-top:8px;">
+      <button class="btn-outline btn-sm" style="flex:1;" id="btn-export-json">Xuất JSON</button>
+      <label class="btn-outline btn-sm" style="flex:1; text-align:center; cursor:pointer;">
+        Nhập JSON <input type="file" id="input-import-json" accept=".json" hidden />
+      </label>
+      <button class="btn btn-sm" style="flex:1;" id="btn-sync-sqlite">Lưu DB</button>
+    </div>
+  </aside>
+
+  <!-- KHU VỰC NỘI DUNG CHÍNH -->
+  <div class="main-wrap">
+    <header class="topbar">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-weight:700; font-size:0.92rem;" id="topbar-title">01. Tổng Quan Tiến Độ & Chiến Lược 12 Năm</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <button class="btn-outline btn-sm" onclick="window.switchTab('sec-ide')">Mở VS Code IDE</button>
+        <span id="backend-status" class="status-pill offline">Kiểm tra Python/GCC...</span>
+      </div>
+    </header>
+
+    <main class="content-area">
+      <!-- 01. TỔNG QUAN & TÀI SẢN -->
+      <section id="sec-overview" class="section-view active">
+        <div class="grid-4" id="overview-pillars"></div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h3>Mục Tiêu Hôm Nay (Daily Top 3 — F035)</h3>
+              <span class="tag">Focus</span>
+            </div>
+            <div style="display:flex; gap:8px; margin-bottom:10px;">
+              <input id="daily-task-input" class="input-dark" placeholder="Thêm nhiệm vụ ưu tiên hôm nay..." />
+              <button class="btn" id="btn-add-daily">Thêm</button>
+            </div>
+            <div id="daily-task-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Hồ Sơ Học Vụ TDTU 3 Năm & Thanh Hoa (F071)</h3>
+              <span class="tag tag-emerald">149 Tín Chỉ</span>
+            </div>
+            <p class="muted">
+              • <strong>Năm 1–3 (2026–2029):</strong> Miễn Anh văn (IELTS 6.0), hoàn tất 149 TC trong 3 năm, giữ GPA ≥ 3.6/4.0 & ĐRL tối đa.<br/>
+              • <strong>Hè Năm 2:</strong> 1 môn Giải tích + 1 môn GDTC + 1 môn Kỹ năng (0 tín chỉ).<br/>
+              • <strong>Mốc Vốn Hạt Giống (21 tuổi):</strong> 300 – 500 triệu VNĐ từ học bổng, giải NCKH & freelance quốc tế.<br/>
+              • <strong>Mốc Đỉnh Cao (30 tuổi):</strong> 50 tỷ VNĐ qua R&D quốc tế + Đầu tư tăng trưởng + Equity sản phẩm B2B.
+            </p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Bản Đồ Tích Lũy Tài Sản & Vị Thế Công Nghệ (18 → 30 Tuổi)</h3>
+          <div style="overflow-x:auto; margin-top:12px;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Giai đoạn</th>
+                  <th>Độ tuổi</th>
+                  <th>Trọng tâm Kỹ thuật</th>
+                  <th>Đòn bẩy Tài chính</th>
+                  <th>Mục tiêu Tài sản</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1. Nền móng Siêu tốc</strong></td>
+                  <td class="mono">18–21</td>
+                  <td>C/C++, STM32, FreeRTOS, ROS 2, PyTorch, FPGA cơ bản</td>
+                  <td>Học bổng TDTU, Giải NCKH, Freelance Âu–Mỹ (USD)</td>
+                  <td class="mono" style="color:var(--cyan);">300 – 500 Triệu VNĐ</td>
+                </tr>
+                <tr>
+                  <td><strong>2. Đột phá Nghiên cứu</strong></td>
+                  <td class="mono">21–23</td>
+                  <td>Thạc sĩ Thanh Hoa / Lab Embodied AI & AI Chip</td>
+                  <td>Học bổng toàn phần CSC + Lương R&D quốc tế</td>
+                  <td class="mono" style="color:var(--emerald);">2 – 4 Tỷ VNĐ</td>
+                </tr>
+                <tr>
+                  <td><strong>3. Hợp nhất Hệ thống</strong></td>
+                  <td class="mono">23–26</td>
+                  <td>Tech Lead / Kiến trúc sư Physical AI & Silicon Accelerator</td>
+                  <td>Thu nhập R&D cao + Cổ phiếu công nghệ & RSU</td>
+                  <td class="mono" style="color:var(--violet);">12 – 18 Tỷ VNĐ</td>
+                </tr>
+                <tr>
+                  <td><strong>4. Đòn bẩy Sở hữu</strong></td>
+                  <td class="mono">26–30</td>
+                  <td>Sáng lập / Founding Engineer giải pháp tự động hóa B2B</td>
+                  <td>Cổ phần (Equity), Bản quyền sở hữu trí tuệ</td>
+                  <td class="mono" style="color:var(--amber);">≥ 50 Tỷ VNĐ</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02. LỘ TRÌNH 36 THÁNG -->
+      <section id="sec-roadmap" class="section-view">
+        <div class="card" style="margin-bottom:16px;">
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+            <select id="rm-filter-year" class="input-dark" style="max-width:210px;">
+              <option value="all">Tất cả 36 tháng</option>
+              <option value="1">Năm 1 (T12/2026 – T11/2027)</option>
+              <option value="2">Năm 2 (T12/2027 – T11/2028)</option>
+              <option value="3">Năm 3 (T12/2028 – T11/2029)</option>
+            </select>
+            <select id="rm-filter-track" class="input-dark" style="max-width:220px;">
+              <option value="all">Tất cả 4 trụ cột</option>
+              <option value="embedded">Hệ thống Nhúng</option>
+              <option value="robotics">Robotics</option>
+              <option value="ai">Kỹ sư AI</option>
+              <option value="semiconductor">Bán dẫn & FPGA</option>
+            </select>
+            <input id="rm-search" class="input-dark" style="max-width:280px;" placeholder="Tìm tháng, công cụ, đầu ra..." />
+            <button class="btn-outline" id="btn-rm-view-mode">Đổi chế độ Bảng / Thẻ (F002)</button>
+          </div>
+        </div>
+        <div id="roadmap-container"></div>
+      </section>
+
+      <!-- 03. KHO TRI THỨC 4 NGÀNH -->
+      <section id="sec-knowledge" class="section-view">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+          <div style="display:flex; gap:8px; flex-wrap:wrap;" id="kb-domain-tabs">
+            <button class="btn" data-domain="embedded">1. Hệ thống Nhúng</button>
+            <button class="btn-outline" data-domain="robotics">2. Robotics (ROS 2)</button>
+            <button class="btn-outline" data-domain="ai">3. Kỹ sư AI</button>
+            <button class="btn-outline" data-domain="semiconductor">4. Bán dẫn & FPGA (Năm 3)</button>
+          </div>
+          <input id="kb-glossary-search" class="input-dark" style="max-width:270px;" placeholder="Tra cứu 24+ thuật ngữ kỹ thuật..." />
+        </div>
+
+        <div id="kb-modules-area"></div>
+        <div id="kb-topics-labs-area"></div>
+        <div class="card">
+          <div class="card-header">
+            <h3>Từ Điển Thuật Ngữ Chuyên Ngành (F020)</h3>
+            <span class="tag" id="glossary-count-tag">24 thuật ngữ</span>
+          </div>
+          <div class="grid-3" id="kb-glossary-grid" style="margin-top:12px;"></div>
+        </div>
+      </section>
+
+      <!-- 04. TRỤC HỢP NHẤT 4-IN-1 -->
+      <section id="sec-fusion" class="section-view">
+        <div class="card" style="margin-bottom:16px;">
+          <div class="card-header">
+            <h3>Kiến Trúc Hợp Nhất 4-in-1: Autonomous Vision Robot trên Zynq SoC</h3>
+            <span class="tag tag-amber">Capstone Project</span>
+          </div>
+          <p class="muted">Cùng một bài toán thị giác & điều khiển robot được giải quyết xuyên suốt qua 4 tầng từ cảm biến đến silicon:</p>
+          <pre class="code-block">[Tầng 1: STM32F4 FreeRTOS] --(UART/CAN 1kHz: IMU + Encoder)--> [Tầng 2: ROS 2 Nav2 & TF2]
+                                                                       |
+[Tầng 4: FPGA Systolic Array (AXI4)] <--(DMA Zero-Copy)-- [Tầng 3: Quantized YOLO INT8]</pre>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Bộ Tính Ngân Sách Độ Trễ End-to-End (F023)</h3>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:12px 0;">
+              <div><label class="muted">T1. STM32 Cảm biến (ms)</label><input id="lat-1" class="input-dark" type="number" value="1.2" step="0.1" /></div>
+              <div><label class="muted">T2. ROS 2 DDS Bus (ms)</label><input id="lat-2" class="input-dark" type="number" value="2.5" step="0.1" /></div>
+              <div><label class="muted">T3. Tiền xử lý AI (ms)</label><input id="lat-3" class="input-dark" type="number" value="3.0" step="0.1" /></div>
+              <div><label class="muted">T4. FPGA Inference (ms)</label><input id="lat-4" class="input-dark" type="number" value="4.8" step="0.1" /></div>
+            </div>
+            <button class="btn" id="btn-calc-latency">Tính Chu Kỳ Điều Khiển Tối Đa</button>
+            <p id="latency-result" class="mono muted" style="margin-top:10px; color:var(--emerald);">Tổng độ trễ: 11.5 ms → Tần số vòng lặp: 86.96 Hz</p>
+          </div>
+
+          <div class="card">
+            <h3>Danh Mục Phần Cứng Tối Ưu Theo Từng Năm (BOM — F025)</h3>
+            <p class="muted" style="margin-top:8px;">
+              • <strong>Năm 1 (~450k VNĐ):</strong> Kit STM32F401/F103, mạch nạp ST-Link V2, cảm biến IMU MPU6050, động cơ Servo SG90/MG996R.<br/>
+              • <strong>Năm 2 (~4.5 – 6 triệu VNĐ):</strong> Khung xe robot 2 bánh vi sai, LiDAR RPLIDAR A1/C1, Raspberry Pi 5 hoặc NVIDIA Jetson Orin Nano.<br/>
+              • <strong>Năm 3 (~3.5 triệu VNĐ / Lab tài trợ):</strong> Bo mạch FPGA PYNQ-Z2 (Xilinx Zynq-7020) kết hợp ARM Cortex-A9 + FPGA.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05. TRUNG TÂM CÔNG CỤ HỌC -->
+      <section id="sec-tools" class="section-view">
+        <div class="grid-3">
+          <!-- Pomodoro -->
+          <div class="card">
+            <div class="card-header">
+              <h3>Đồng Hồ Deep Work Pomodoro (F031)</h3>
+              <span class="tag">25:00</span>
+            </div>
+            <div id="pomo-display" class="mono" style="font-size:2.1rem; font-weight:800; color:var(--cyan); margin:12px 0;">25:00</div>
+            <div style="display:flex; gap:8px;">
+              <button class="btn" id="btn-pomo-start">Bắt đầu</button>
+              <button class="btn-outline" id="btn-pomo-pause">Tạm dừng</button>
+              <button class="btn-outline" id="btn-pomo-reset">Đặt lại</button>
+            </div>
+          </div>
+
+          <!-- PWM STM32 -->
+          <div class="card">
+            <div class="card-header">
+              <h3>Tính PWM Timer STM32 (F051)</h3>
+              <span class="tag tag-emerald">C Engine</span>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px; margin:10px 0;">
+              <input id="tool-clk" class="input-dark" type="number" value="84" title="Clock MHz" />
+              <input id="tool-psc" class="input-dark" type="number" value="83" title="PSC" />
+              <input id="tool-arr" class="input-dark" type="number" value="19999" title="ARR" />
+            </div>
+            <button class="btn" id="btn-tool-pwm">Tính Tần Số</button>
+            <p id="tool-pwm-out" class="mono muted" style="margin-top:8px;">50.00 Hz (20.00 ms)</p>
+          </div>
+
+          <!-- Quantization AI -->
+          <div class="card">
+            <div class="card-header">
+              <h3>Lượng Tử Hóa Mô Hình AI (F052)</h3>
+              <span class="tag tag-violet">TensorRT</span>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin:10px 0;">
+              <input id="tool-params" class="input-dark" type="number" value="70" placeholder="Triệu tham số" />
+              <select id="tool-bits" class="input-dark">
+                <option value="32">FP32</option>
+                <option value="16">FP16</option>
+                <option value="8" selected>INT8</option>
+                <option value="4">INT4</option>
+              </select>
+            </div>
+            <button class="btn" id="btn-tool-quant">Tính Dung Lượng</button>
+            <p id="tool-quant-out" class="mono muted" style="margin-top:8px;">66.76 MB</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- Flashcards -->
+          <div class="card">
+            <div class="card-header">
+              <h3>Active Recall Flashcards (F041)</h3>
+              <span class="tag" id="fc-counter">Thẻ 1 / 12</span>
+            </div>
+            <div class="flashcard-box" id="fc-card" onclick="window.flipFlashcard()">
+              <div class="tag" id="fc-side-tag" style="margin-bottom:10px;">CÂU HỎI (Nhấn để lật)</div>
+              <div id="fc-text" style="font-size:1rem; font-weight:600; line-height:1.5;"></div>
+            </div>
+            <div style="display:flex; justify-content:space-between; margin-top:12px;">
+              <button class="btn-outline" id="btn-fc-prev">← Thẻ trước</button>
+              <button class="btn" id="btn-fc-next">Thẻ tiếp theo →</button>
+            </div>
+          </div>
+
+          <!-- TDTU GPA & Lãi kép 50 Tỷ -->
+          <div class="card">
+            <div class="card-header">
+              <h3>Mô Phỏng Tài Sản Lãi Kép Tới Tuổi 30 (F078)</h3>
+              <span class="tag tag-amber">50B Roadmap</span>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin:10px 0;">
+              <div><label class="muted">Vốn đầu (Tr)</label><input id="inv-init" class="input-dark" type="number" value="400" /></div>
+              <div><label class="muted">Góp/năm (Tr)</label><input id="inv-annual" class="input-dark" type="number" value="1800" /></div>
+              <div><label class="muted">Lãi %/năm</label><input id="inv-rate" class="input-dark" type="number" value="18" /></div>
+            </div>
+            <button class="btn btn-amber" id="btn-calc-wealth">Tính Tài Sản Sau 9 Năm (Tuổi 30)</button>
+            <p id="wealth-out" class="mono muted" style="margin-top:10px; color:var(--amber);">Dự phóng tuổi 30: 36,942 Triệu VNĐ (~36.94 Tỷ + Equity)</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06. DANH MỤC 100 TÍNH NĂNG -->
+      <section id="sec-features" class="section-view">
+        <div class="card" style="margin-bottom:16px;">
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <input id="feat-search" class="input-dark" style="max-width:340px;" placeholder="Tìm trong 100 tính năng (F001 - F100)..." />
+            <select id="feat-group" class="input-dark" style="max-width:250px;">
+              <option value="all">Tất cả 10 nhóm (F001–F100)</option>
+              <option value="0">Nhóm 1: Quản trị Lộ trình (F001–F010)</option>
+              <option value="1">Nhóm 2: Kho Tri thức (F011–F020)</option>
+              <option value="2">Nhóm 3: Hợp nhất 4-in-1 (F021–F030)</option>
+              <option value="3">Nhóm 4: Hiệu suất Deep Work (F031–F040)</option>
+              <option value="4">Nhóm 5: Active Recall & Quiz (F041–F050)</option>
+              <option value="5">Nhóm 6: Máy tính Kỹ thuật (F051–F060)</option>
+              <option value="6">Nhóm 7: Code & IDE GCC (F061–F070)</option>
+              <option value="7">Nhóm 8: Học vụ TDTU & Thanh Hoa (F071–F080)</option>
+              <option value="8">Nhóm 9: Tài chính 50 Tỷ (F081–F090)</option>
+              <option value="9">Nhóm 10: Hệ thống & Dữ liệu (F091–F100)</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-4" id="features-grid"></div>
+      </section>
+
+      <!-- 07. AI STUDIO & TÁC NHÂN -->
+      <section id="sec-ai" class="section-view">
+        <div class="grid-2">
+          <div class="card">
+            <h3>Gia Sư Chuyên Sâu 4 Ngành (Deep-Think Mentor)</h3>
+            <p class="muted" style="margin-bottom:10px;">Nhập chủ đề hoặc dán đoạn code C/Python/Verilog cần phân tích:</p>
+            <textarea id="studio-prompt" class="input-dark" rows="5" placeholder="Ví dụ: Giải thích cách tối ưu vòng lặp O(n^2) xuống O(n) trong C hoặc cách cấu hình DMA UART trên STM32..."></textarea>
+            <div style="display:flex; gap:8px; margin-top:10px;">
+              <button class="btn" id="btn-studio-analyze">Phân Tích Chuyên Sâu</button>
+              <button class="btn-outline" id="btn-studio-quiz">Tạo Câu Hỏi Kiểm Tra</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Kết Quả Phân Tích & Hướng Dẫn Thực Thi</h3>
+            <div id="studio-output" class="muted" style="background:#090d16; padding:14px; border-radius:8px; min-height:175px; margin-top:10px; white-space:pre-line;">
+              Hệ thống sẵn sàng hỗ trợ từ kiến thức năm nhất TDTU (C thuần, Đại số tuyến tính, Mạng 5 tầng) đến nghiên cứu chuyên sâu tại Thanh Hoa.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 08. VS CODE & GCC IDE -->
+      <section id="sec-ide" class="section-view">
+        <div class="vscode-workbench">
+          <div class="vscode-activity">
+            <div title="Explorer" style="color:#fff; font-weight:700;">EXPL</div>
+            <div title="Search">SRCH</div>
+            <div title="Run & Debug">RUN</div>
+            <div title="Extensions">EXT</div>
+          </div>
+          <div class="vscode-explorer">
+            <div style="display:flex; justify-content:space-between; align-items:center; color:#9ca3af; font-size:0.72rem; margin-bottom:8px;">
+              <span>APEX-WORKSPACE</span>
+              <button class="btn-outline btn-sm" style="padding:1px 6px;" id="btn-ide-new-file">+ File</button>
+            </div>
+            <div id="ide-explorer-list"></div>
+          </div>
+          <div class="vscode-center">
+            <div class="vscode-tabbar">
+              <div style="display:flex; align-items:center; gap:10px;">
+                <span id="ide-tab-name" class="mono" style="color:#38bdf8; font-size:0.84rem;">main.c</span>
+                <span id="ide-bigo-badge" class="tag tag-amber">Big-O: O(n)</span>
+                <span id="ide-mem-badge" class="tag tag-emerald">Mem: Safe</span>
+              </div>
+              <div style="display:flex; gap:8px;">
+                <button class="btn-outline btn-sm" id="btn-ide-download">Tải File</button>
+                <button class="btn btn-emerald btn-sm" id="btn-ide-run">▶ Run GCC / Engine (Ctrl+Enter)</button>
+              </div>
+            </div>
+            <div class="editor-split">
+              <div class="line-gutter" id="ide-gutter">1</div>
+              <textarea id="ide-code-area" class="vscode-textarea" spellcheck="false"></textarea>
+            </div>
+            <div class="vscode-bottom-panel">
+              <div class="vscode-subpane">
+                <div style="color:#94a3b8; margin-bottom:6px; font-weight:600;">STDIN / input.txt</div>
+                <textarea id="ide-stdin-area" class="input-dark" style="height:135px; font-family:var(--font-mono);" placeholder="Nhập dữ liệu đầu vào (ví dụ: 10)..."></textarea>
+              </div>
+              <div class="vscode-subpane">
+                <div style="display:flex; gap:12px; border-bottom:1px solid #2d2d2d; padding-bottom:5px; margin-bottom:6px;">
+                  <span style="color:#38bdf8; font-weight:600;">TERMINAL & OUTPUT</span>
+                  <span id="ide-problem-count" style="color:#fbbf24;">PROBLEMS (0)</span>
+                </div>
+                <pre id="ide-terminal-out" style="white-space:pre-wrap; color:#a7f3d0; font-size:0.79rem; line-height:1.45; max-height:130px; overflow-y:auto;">Sẵn sàng biên dịch qua Python FastAPI GCC/G++ thật (localhost:8000).</pre>
+              </div>
+            </div>
+            <div class="vscode-statusbar">
+              <span id="ide-status-left">main* • GCC 14 / Clang (C17 / C++20 / Python 3)</span>
+              <span id="ide-status-cursor">Ln 1, Col 1 • UTF-8</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL ĐỌC SÂU (DEEP-DIVE READER) -->
+  <div class="modal-backdrop" id="deep-modal">
+    <div class="modal-dialog">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <span class="tag" id="modal-level-tag">Cấp độ</span>
+        <button class="btn-outline btn-sm" onclick="window.closeDeepModal()">Đóng [ESC]</button>
+      </div>
+      <h2 id="modal-title" style="font-size:1.25rem; margin-bottom:10px;"></h2>
+      <p id="modal-summary" class="muted" style="margin-bottom:14px;"></p>
+      <div style="font-weight:600; font-size:0.86rem; color:var(--cyan);">Sơ đồ Kiến trúc & Luồng Tín hiệu:</div>
+      <pre class="code-block" id="modal-diagram"></pre>
+      <div style="font-weight:600; font-size:0.86rem; color:var(--emerald); margin-top:14px;">Mã Nguồn Chuẩn Công Nghiệp:</div>
+      <pre class="code-block" id="modal-code" style="color:#a7f3d0;"></pre>
+    </div>
+  </div>
+
+  <!-- NÚT NỔI & SPLIT-PANEL TRỢ LÝ AI -->
+  <button class="ai-fab" id="btn-toggle-drawer" title="Mở Trợ Lý Kỹ Thuật">AI</button>
+  <aside class="ai-drawer" id="ai-drawer">
+    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-subtle); padding-bottom:10px;">
+      <div>
+        <div style="font-weight:700; color:var(--cyan);">APEX Context Assistant</div>
+        <div style="font-size:0.72rem; color:var(--text-muted);">Hỗ trợ tức thì 4 ngành & Lộ trình 3 năm</div>
+      </div>
+      <button class="btn-outline btn-sm" id="btn-close-drawer">✕</button>
+    </div>
+    <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:10px;">
+      <button class="pin-chip" onclick="window.quickAsk('Lộ trình học C và Big-O năm nhất')">C & Big-O</button>
+      <button class="pin-chip" onclick="window.quickAsk('Cách cấu hình PWM STM32 50Hz')">STM32 PWM</button>
+      <button class="pin-chip" onclick="window.quickAsk('Điều kiện học bổng Thạc sĩ Thanh Hoa')">Thanh Hoa</button>
+    </div>
+    <div class="ai-chat-feed" id="drawer-feed">
+      <div class="msg-bubble">Xin chào! Tôi đã đồng bộ toàn bộ lộ trình 36 tháng và 4 trụ cột kỹ thuật của bạn. Hãy chọn gợi ý nhanh hoặc đặt câu hỏi bên dưới.</div>
+    </div>
+    <div style="display:flex; gap:6px;">
+      <input id="drawer-input" class="input-dark" placeholder="Nhập câu hỏi kỹ thuật..." />
+      <button class="btn" id="btn-drawer-send">Gửi</button>
+    </div>
+  </aside>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
